@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+        <h1 class="text-2xl font-semibold tracking-tight">Nəticə</h1>
+        <p class="mt-1 text-sm text-slate-600">{{ submission.quiz.title }}</p>
+    </div>
+    <a class="rounded-full border bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+       href="{% url 'quizzes:list' %}">Quizlər</a>
+</div>
+
+<div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="lg:col-span-1 rounded-3xl border bg-white p-6 shadow-sm">
+        <div class="text-sm font-semibold">Bal</div>
+        <div class="mt-2 text-3xl font-semibold tracking-tight">{{ submission.score }}/{{ submission.total }}</div>
+        <div class="mt-2 text-sm text-slate-600">Tarix: {{ submission.submitted_at }}</div>
+    </div>
+
+    <div class="lg:col-span-2 rounded-3xl border bg-white p-6 shadow-sm">
+        <div class="text-sm font-semibold">Cavablar</div>
+        <div class="mt-4 space-y-4">
+            {% for item in items %}
+            <div class="rounded-2xl border bg-slate-50 p-5">
+                <div class="text-sm font-semibold">{{ forloop.counter }}. {{ item.question.text }}</div>
+                <div class="mt-3 space-y-1 text-sm">
+                    <div>
+                        <span class="text-slate-600">Sənin cavabın:</span>
+                        <span class="font-medium text-slate-900">{{ item.selected_text|default:'(seçilmədi)' }}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-600">Düzgün cavab:</span>
+                        <span class="font-medium text-slate-900">{{ item.correct_text }}</span>
+                    </div>
+                    {% if item.is_correct %}
+                    <div class="mt-2 inline-flex rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">
+                        Düzdür
+                    </div>
+                    {% else %}
+                    <div class="mt-2 inline-flex rounded-full bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white">
+                        Səhvdir
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="mt-12 rounded-3xl border bg-white p-6 shadow-sm">
+    <h3 class="text-lg font-semibold">Müzakirə</h3>
+
+    <!-- Comment Form -->
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        <input type="hidden" name="parent_id" value="">
+        <div class="flex gap-3">
+            <div class="flex-1">
+                <textarea name="comment_text" rows="2"
+                          class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                          placeholder="Sualınız və ya fikriniz..." required></textarea>
+            </div>
+            <button type="submit"
+                    class="self-end rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+                Göndər
+            </button>
+        </div>
+    </form>
+
+    <!-- Comments List -->
+    <div class="mt-6 space-y-6">
+        {% for comment in comments %}
+        <div class="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
+            <div class="flex items-start gap-3">
+                <div class="h-8 w-8 flex-shrink-0 rounded-full bg-indigo-100 flex items-center justify-center text-sm font-medium text-indigo-800">
+                    {{ comment.user.first_name|first|default:comment.user.username|first|upper }}
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium">{{ comment.user.get_full_name|default:comment.user.username }}</span>
+                        <span class="text-xs text-slate-500">{{ comment.created_at|timesince }} əvvəl</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-700">{{ comment.text|linebreaksbr }}</p>
+
+                    <!-- Reply form (initially hidden) -->
+                    <div class="mt-3 pl-4 border-l-2 border-slate-100">
+                        <form method="post" class="mt-2 hidden" id="reply-form-{{ comment.id }}">
+                            {% csrf_token %}
+                            <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                            <div class="flex gap-2">
+                                <input type="text" name="comment_text"
+                                       class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                       placeholder="Cavab yazın..." required>
+                                <button type="submit"
+                                        class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-200">
+                                    Göndər
+                                </button>
+                            </div>
+                        </form>
+                        <button onclick="toggleReplyForm({{ comment.id }})"
+                                class="mt-1 text-xs font-medium text-indigo-600 hover:text-indigo-800">Cavab yaz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replies -->
+            {% for reply in comment.replies.all %}
+            <div class="mt-4 ml-11 border-l-2 border-slate-100 pl-4">
+                <div class="flex items-start gap-3">
+                    <div class="h-6 w-6 flex-shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-xs font-medium text-slate-600">
+                        {{ reply.user.first_name|first|default:reply.user.username|first|upper }}
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium">{{ reply.user.get_full_name|default:reply.user.username }}</span>
+                            <span class="text-xs text-slate-500">{{ reply.created_at|timesince }} əvvəl</span>
+                        </div>
+                        <p class="mt-0.5 text-sm text-slate-700">{{ reply.text|linebreaksbr }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% empty %}
+        <p class="py-4 text-center text-sm text-slate-500">Hələ heç bir şərh yoxdur. İlk şərh yazan siz olun!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Add this script at the bottom of the file -->
+<script>
+    function toggleReplyForm(commentId) {
+        const form = document.getElementById(`reply-form-${commentId}`);
+        form.classList.toggle('hidden');
+        form.querySelector('input').focus();
+    }
+</script>
+{% endblock %}

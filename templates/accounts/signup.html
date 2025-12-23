@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="mx-auto max-w-md">
+    <div class="overflow-hidden rounded-3xl border bg-white shadow-sm">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white">
+        <h1 class="text-xl font-semibold tracking-tight">Hesab yarat</h1>
+        <p class="mt-1 text-sm text-slate-200">Qeydiyyatdan sonra rolunuz "tələbə" olur. Admin sizi müəllim edə bilər.</p>
+      </div>
+
+      <div class="p-6">
+      <form class="space-y-4" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="w-full rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" type="submit">Hesabı yarat</button>
+      </form>
+
+      <p class="mt-4 text-sm text-slate-600">
+        Artıq hesabınız var?
+        <a class="font-semibold text-slate-900 underline" href="{% url 'accounts:login' %}">Giriş</a>
+      </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var inputs = document.querySelectorAll('input');
+      inputs.forEach(function (el) {
+        el.classList.add('w-full','rounded-md','border','px-3','py-2','text-sm','outline-none','focus:ring-2','focus:ring-slate-300');
+      });
+      var helps = document.querySelectorAll('ul.errorlist');
+      helps.forEach(function (el) {
+        el.classList.add('mt-2','text-sm','text-red-600');
+      });
+    })();
+  </script>
+{% endblock %}

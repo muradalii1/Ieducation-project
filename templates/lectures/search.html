@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mühazirə Axtarışı</title>
+</head>
+<body>
+
+<h2>Mühazirə axtar</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Mühazirə adı yaz..." value="{{ query }}">
+    <button type="submit">Axtar</button>
+</form>
+
+<hr>
+
+{% if query %}
+    {% if lectures %}
+        <ul>
+        {% for lecture in lectures %}
+            <li>{{ lecture.title }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Heç nə tapılmadı.</p>
+    {% endif %}
+{% endif %}
+
+</body>
+</html>

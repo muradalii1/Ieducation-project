@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Mühazirələr</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Müəllimlərin paylaşdığı fayllar. Yükləyin və rəy yazın.
+      </p>
+    </div>
+
+    {% if user.is_authenticated and user.is_teacher %}
+      <a
+        class="rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+        href="{% url 'lectures:upload' %}"
+      >
+        Mühazirə yüklə
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- 🔍 AXTARIŞ -->
+ <form method="get" class="mt-6 max-w-md">
+  <input
+    type="text"
+    name="q"
+    placeholder="Mühazirə axtar..."
+    value="{{ query }}"
+    class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+  >
+</form>
+
+  <!-- 📚 MÜHAZİRƏLƏR -->
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {% for lecture in lectures %}
+      <a
+        class="rounded-2xl border bg-white p-5 shadow-sm hover:border-slate-300"
+        href="{% url 'lectures:detail' lecture.id %}"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm font-semibold">{{ lecture.title }}</div>
+            <div class="mt-1 text-sm text-slate-600">
+              {{ lecture.created_by.username }} tərəfindən
+            </div>
+          </div>
+          <div class="text-xs text-slate-500">
+            {{ lecture.created_at }}
+          </div>
+        </div>
+
+        {% if lecture.description %}
+          <p class="mt-3 line-clamp-3 text-sm text-slate-700">
+            {{ lecture.description }}
+          </p>
+        {% endif %}
+      </a>
+    {% empty %}
+      <div class="rounded-2xl border bg-white p-6 text-sm text-slate-600">
+        Hələ mühazirə yoxdur.
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">{{ lecture.title }}</h1>
+      <div class="mt-1 text-sm text-slate-600">{{ lecture.created_by.username }} tərəfindən · {{ lecture.created_at }}</div>
+      {% if lecture.description %}
+        <p class="mt-3 text-sm text-slate-700">{{ lecture.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a class="rounded-full border bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50" href="{% url 'lectures:list' %}">Geri</a>
+      <a class="rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" href="{{ lecture.file.url }}" download>Yüklə</a>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="lg:col-span-2 rounded-3xl border bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-semibold">Rəylər</h2>
+
+      {% if user.is_authenticated %}
+        <form class="mt-4 space-y-3" method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" type="submit">Rəy yaz</button>
+        </form>
+      {% else %}
+        <div class="mt-4 rounded-xl border bg-slate-50 p-4 text-sm">
+          Rəy yazmaq üçün <a class="font-medium underline" href="{% url 'accounts:login' %}?next=/lectures/{{ lecture.id }}/">daxil olun</a>.
+        </div>
+      {% endif %}
+
+      <div class="mt-6 space-y-3">
+        {% for c in comments %}
+          <div class="rounded-xl border bg-slate-50 p-4">
+            <div class="flex items-center justify-between gap-4">
+              <div class="text-sm font-medium">{{ c.author.username }}</div>
+              <div class="text-xs text-slate-500">{{ c.created_at }}</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">{{ c.text }}</p>
+          </div>
+        {% empty %}
+          <div class="rounded-xl border bg-white p-4 text-sm text-slate-600">Hələ rəy yoxdur.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="rounded-3xl border bg-white p-6 shadow-sm">
+      <div class="text-sm font-semibold">Məlumat</div>
+      <div class="mt-3 rounded-2xl border bg-slate-50 p-4 text-sm">
+        <div class="text-slate-600">Fayl</div>
+        <div class="mt-1 font-medium text-slate-900">{{ lecture.file.name }}</div>
+      </div>
+      <div class="mt-3 rounded-2xl border bg-slate-50 p-4 text-sm">
+        <div class="text-slate-600">Yüklənib</div>
+        <div class="mt-1 font-medium text-slate-900">{{ lecture.created_at }}</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var inputs = document.querySelectorAll('textarea');
+      inputs.forEach(function (el) {
+        el.classList.add('w-full','rounded-md','border','px-3','py-2','text-sm','outline-none','focus:ring-2','focus:ring-slate-300');
+      });
+      var errors = document.querySelectorAll('ul.errorlist');
+      errors.forEach(function (el) {
+        el.classList.add('mt-2','text-sm','text-red-600');
+      });
+    })();
+  </script>
+{% endblock %}
