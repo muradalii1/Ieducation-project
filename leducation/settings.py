@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'lectures',
     'courses',
     'quizzes',
+    'chat'
 ]
 
 MIDDLEWARE = [

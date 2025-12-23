@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Chat</h1>
+
+<!-- Mesajlar -->
+<div class="mb-4 h-80 overflow-y-auto rounded-xl border bg-white p-4 space-y-2 dark:bg-gray-800 dark:border-gray-700">
+  {% if messages %}
+    {% for msg in messages %}
+      <div class="rounded-lg bg-slate-100 px-3 py-2 text-sm dark:bg-gray-700">
+        <strong>{{ msg.user.username }}:</strong>
+        <span>{{ msg.content }}</span>
+        <div class="text-xs text-gray-500">{{ msg.created_at|date:"H:i" }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-sm text-gray-500">Hələ mesaj yoxdur.</p>
+  {% endif %}
+</div>
+
+<!-- Yazma hissəsi -->
+<form method="post" class="flex items-center gap-2">
+  {% csrf_token %}
+
+  <!-- Fayl düyməsi (hələ backend yoxdu, UI üçündür) -->
+  <label class="cursor-pointer rounded-lg border px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600">
+    📎
+    <input type="file" class="hidden">
+  </label>
+
+  <!-- Mesaj input -->
+  <input
+    type="text"
+    name="content"
+    placeholder="Mesaj yaz..."
+    class="flex-1 rounded-lg border px-4 py-2 text-sm focus:outline-none focus:ring dark:bg-gray-800 dark:border-gray-600"
+    required
+  >
+
+  <!-- Göndər -->
+  <button
+    type="submit"
+    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+  >
+    Göndər
+  </button>
+</form>
+{% endblock %}

@@ -5,19 +5,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEducation</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{% static 'css/output.css' %}" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+
   <script>
-    // Function to set dark mode
     function setDarkMode(enable) {
       const html = document.documentElement;
       const darkIcon = document.getElementById('theme-toggle-dark-icon');
       const lightIcon = document.getElementById('theme-toggle-light-icon');
       const text = document.getElementById('theme-toggle-text');
-      
+
       if (enable) {
         html.classList.add('dark');
         darkIcon.classList.add('hidden');
@@ -33,91 +34,89 @@
       }
     }
 
-    // Check initial preference
     function initDarkMode() {
-      // Check for saved theme preference
       const savedTheme = localStorage.theme;
-      
-      // Check for system preference
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      // Set initial theme
+
       if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
         setDarkMode(true);
       } else {
         setDarkMode(false);
       }
-      
-      // Add click event to toggle button
+
       document.getElementById('theme-toggle').addEventListener('click', function() {
         const isDark = document.documentElement.classList.contains('dark');
         setDarkMode(!isDark);
       });
     }
 
-    // Initialize when DOM is loaded
     document.addEventListener('DOMContentLoaded', initDarkMode);
   </script>
 </head>
-<body class="min-h-screen flex flex-col dark:text-indigo-400" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';">
-  {% load static %}
-  <header class="sticky top-0 z-50 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-gray-800/80 dark:border-gray-700 dark:supports-[backdrop-filter]:bg-gray-800/60">
-    <div class="mx-auto max-w-6xl px-4 py-3">
-      <div class="flex items-center justify-between gap-4">
-        <a class="flex items-center gap-3 text-lg font-semibold tracking-tight" href="{% url 'home' %}">
-          <img class="h-12 w-12 rounded-xl border bg-white object-contain shadow-sm" src="{% static 'logo.png' %}" alt="logo">
-          <span class="hidden sm:inline">LEducation</span>
+
+<body class="min-h-screen flex flex-col dark:text-indigo-400" style="font-family: Inter, ui-sans-serif, system-ui;">
+<header class="sticky top-0 z-50 border-b bg-white/80 backdrop-blur dark:bg-gray-800/80 dark:border-gray-700">
+  <div class="mx-auto max-w-6xl px-4 py-3">
+    <div class="flex items-center justify-between gap-4">
+
+      <a class="flex items-center gap-3 text-lg font-semibold tracking-tight" href="{% url 'home' %}">
+        <img class="h-12 w-12 rounded-xl border bg-white object-contain shadow-sm" src="{% static 'logo.png' %}" alt="logo">
+        <span class="hidden sm:inline">LEducation</span>
+      </a>
+
+      <nav class="flex items-center gap-2 text-sm">
+
+        <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-700"
+           href="{% url 'lectures:list' %}">Mühazirələr</a>
+
+        <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-700"
+           href="{% url 'courses:list' %}">Kurslar</a>
+
+        <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-700"
+           href="{% url 'quizzes:list' %}">Quizlər</a>
+
+        <!-- 🔥 CHAT LINK -->
+        <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-700"
+           href="{% url 'chat:room' %}">
+          💬 Chat
         </a>
 
-        <nav class="flex items-center gap-2 text-sm">
-          <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white" href="{% url 'lectures:list' %}">Mühazirələr</a>
-          <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white" href="{% url 'courses:list' %}">Kurslar</a>
-          <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white" href="{% url 'quizzes:list' %}">Quizlər</a>
+        <button id="theme-toggle" type="button"
+          class="flex items-center justify-center rounded-full bg-gray-200 p-2.5 text-gray-600 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+          <svg id="theme-toggle-dark-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg id="theme-toggle-light-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <span id="theme-toggle-text" class="ml-2 hidden sm:inline">Dark Mode</span>
+        </button>
 
-          <button id="theme-toggle" type="button" class="flex items-center justify-center rounded-full bg-gray-200 p-2.5 text-gray-600 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
-            <svg id="theme-toggle-dark-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-            <span id="theme-toggle-text" class="ml-2 hidden sm:inline">Dark Mode</span>
-          </button>
-          {% if user.is_authenticated %}
-            <span class="hidden sm:inline rounded-full border bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm dark:bg-gray-700 dark:text-white">{{ user.username }} · {{ user.role }}</span>
-            <a class="rounded-full bg-indigo-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-indigo-700 dark:bg-indigo-700 dark:hover:bg-indigo-800" href="{% url 'accounts:logout' %}">Çıxış</a>
-          {% else %}
-            <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white" href="{% url 'accounts:login' %}">Giriş</a>
-            <a class="rounded-full bg-indigo-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-indigo-700 dark:bg-indigo-700 dark:hover:bg-indigo-800" href="{% url 'accounts:signup' %}">Qeydiyyat</a>
-          {% endif %}
-        </nav>
-      </div>
+        {% if user.is_authenticated %}
+          <a class="rounded-full bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+             href="{% url 'accounts:logout' %}">Çıxış</a>
+        {% else %}
+          <a class="rounded-full px-3 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-700"
+             href="{% url 'accounts:login' %}">Giriş</a>
+          <a class="rounded-full bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+             href="{% url 'accounts:signup' %}">Qeydiyyat</a>
+        {% endif %}
+      </nav>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-    {% if messages %}
-      <div class="space-y-2">
-        {% for message in messages %}
-          <div class="rounded-2xl border bg-white px-4 py-3 text-sm text-gray-800 shadow-sm dark:bg-gray-800 dark:border-gray-700 dark:text-indigo-400">
-            {{ message }}
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  {% block content %}{% endblock %}
+</main>
 
-    <div class="mt-4">
-      {% block content %}{% endblock %}
-    </div>
-  </main>
+<footer class="border-t bg-white/60 dark:bg-gray-800/80 dark:border-gray-700">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-xs text-slate-500">
+    Mühazirələr və kurslar üçün demo platforma
+  </div>
+</footer>
 
-  <footer class="border-t bg-white/60 dark:bg-gray-800/80 dark:border-gray-700">
-    <div class="mx-auto max-w-6xl px-4 py-8">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div class="text-sm font-semibold text-slate-900 dark:text-white">LEducation</div>
-        <div class="text-xs text-slate-500 dark:text-gray-400">Mühazirələr və kurslar üçün demo platforma</div>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
